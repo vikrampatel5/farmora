@@ -1,0 +1,47 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from './fixtures';
+
+const pages = [
+  '/',
+  '/shop',
+  '/product/desi-tomatoes',
+  '/collections',
+  '/daily-basket',
+  '/farms',
+  '/harvest',
+  '/recipes/garden-vegetable-soup',
+  '/support',
+  '/login',
+  '/policy/privacy',
+];
+
+for (const path of pages) {
+  test(`no serious accessibility violations on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await page.locator('main h1').first().waitFor();
+    await page.waitForLoadState('networkidle');
+    const results = await new AxeBuilder({ page: page as never })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      .analyze();
+    const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(
+      serious.map(
+        (v) =>
+          `${v.id}: ${v.nodes
+            .map((n) => n.target.join(' '))
+            .slice(0, 3)
+            .join(', ')}`,
+      ),
+    ).toEqual([]);
+  });
+}
+
+test('pages do not scroll sideways on a phone', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only');
+  for (const path of ['/', '/shop', '/product/desi-tomatoes', '/daily-basket', '/login']) {
+    await page.goto(path);
+    await page.locator('main h1').first().waitFor();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});

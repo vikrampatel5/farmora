@@ -1,81 +1,91 @@
-# FARMORA
+# FARMORA storefront
 
-**From Farms to Your Home**
+**From Farms to Your Home** — the customer-facing web store for FARMORA, a farm-to-consumer produce brand that grows and sells its own produce in India (INR).
 
-FARMORA is a premium farm-to-home produce storefront frontend. The current live preview is available at **https://farmora-neon.vercel.app**.
+Live (current production): https://farmora-neon.vercel.app
 
-Repository: https://github.com/vikrampatel5/farmora
+## Stack
 
-## What is included
+| Concern                    | Choice                                                            |
+| -------------------------- | ----------------------------------------------------------------- |
+| UI                         | React 19 + TypeScript (strict)                                    |
+| Build                      | Vite 8                                                            |
+| Styling                    | Tailwind CSS 4 with FARMORA brand tokens (`src/styles/index.css`) |
+| Routing                    | React Router 8 (clean URLs, route-level code splitting)           |
+| Server state               | TanStack Query 5                                                  |
+| Forms & validation         | React Hook Form + Zod                                             |
+| Unit / component tests     | Vitest + Testing Library (jsdom)                                  |
+| End-to-end & accessibility | Playwright + axe-core (desktop and Pixel 7)                       |
 
-- Responsive storefront homepage, product catalogue, search, category filters, sorting and stock filters.
-- Product detail views with pack-size variants.
-- Cart drawer, quantity controls, coupon handling and delivery-threshold calculations.
-- Produce bundles and a Daily Basket recurring-basket preview.
-- Farm profiles, harvest calendar and batch detail views (illustrative content).
-- Recipe listing and detail views.
-- Customer-facing account screens for profile, addresses, orders, subscriptions, wallet/rewards, notifications, shopping lists and support.
-- Delivery, quality/returns, privacy and terms information pages.
-- Three-step checkout interface and mobile navigation.
-- Browser-local persistence for the demo experience.
+Brand: forest `#1c412d`, leaf `#829b65`, gold `#dba64b`, cream `#f4f0e5`; Fraunces (display) and DM Sans (interface).
 
-## Source layout
+## Getting started
 
-The storefront is a self-contained HTML application. To preserve the exact production-tested source through the GitHub text-file API, the original HTML is stored as a gzip-compressed, Base64-encoded payload:
-
-- `storefront.html.gz.b64` — compressed storefront source.
-- `build.sh` — decodes the payload and writes `dist/index.html`.
-- `vercel.json` — configures the build output and client-side route fallback.
-
-The generated `dist/` directory is a build artifact and should not be committed.
-
-## Build locally
-
-Requirements: Bash, GNU `base64`, and `gzip`.
+Requires Node.js 22+.
 
 ```bash
-bash build.sh
+npm install
+cp .env.example .env.local   # optional; defaults to the in-browser demo API
+npm run dev                  # http://localhost:5173
 ```
 
-To preview the generated site locally:
+| Script                               | What it does                                                                    |
+| ------------------------------------ | ------------------------------------------------------------------------------- |
+| `npm run dev`                        | Dev server with hot reload                                                      |
+| `npm run build`                      | Type-check and build to `dist/` (also emits `sitemap.xml`)                      |
+| `npm run preview`                    | Serve the production build on http://localhost:4173                             |
+| `npm run lint` / `npm run typecheck` | ESLint / `tsc -b`                                                               |
+| `npm test`                           | Unit, API-contract and component tests                                          |
+| `npm run test:e2e`                   | Builds, serves and runs Playwright flows + axe checks                           |
+| `npm run build:legacy`               | Rebuilds the original single-file storefront into `dist-legacy/` for comparison |
 
-```bash
-cd dist
-python -m http.server 8000
+## How data flows (and how to connect the backend)
+
+Every request goes through one API layer; components never call `fetch` directly.
+
+```
+UI components ─▶ feature hooks (TanStack Query) ─▶ src/api/endpoints.ts ─▶ Transport
+                                                                             ├─ local  (src/api/local, in-browser demo)
+                                                                             └─ http   (src/api/http.ts, FARMORA REST API)
 ```
 
-Then open http://localhost:8000.
+- `src/api/types.ts` is the data contract the backend must return.
+- `src/api/endpoints.ts` lists every call, grouped by domain, under `/api/v1`.
+- **Local mode (default)** runs a demo implementation of those endpoints in the browser, using `localStorage`. It applies the same rules the backend will: server-side pricing, coupon validation, stock caps, PIN serviceability, slot capacity, idempotent checkout and role checks on account data. The UI clearly labels it as a preview store.
+- **HTTP mode**: set `VITE_API_MODE=http` and `VITE_API_BASE_URL=https://api.example.com/api/v1`. The HTTP transport sends a bearer access token (kept in memory only), `X-Request-Id`, `Idempotency-Key` on checkout, `credentials: include` for an httpOnly refresh cookie, refreshes once on 401 and maps error bodies (including RFC 7807) to `ApiError`.
 
-## Deploy to Vercel
+See [docs/FRONTEND.md](docs/FRONTEND.md) for the endpoint list, feature-parity table and design decisions.
 
-Import this repository into Vercel. The included `vercel.json` runs `bash build.sh`, publishes `dist`, and rewrites application routes to the storefront entry point.
+## Project layout
 
-## Important: frontend prototype, not live commerce infrastructure
+```
+src/
+  api/          contract types, endpoints, transports (local demo + HTTP), errors
+  app/          providers, routes, layout, auth guard, legacy URL redirects
+  components/   layout (header, footer, nav), ui kit (Button, Dialog, Field, Toast…), product, cart, content
+  features/     domain hooks and widgets: catalog, cart, checkout, delivery, auth, account, wishlist, support
+  pages/        route screens (account/ holds the account area)
+  data/seed.ts  sample catalogue used only by the local demo adapter
+  lib/          formatting (₹, dates in IST), validation schemas, image helpers
+e2e/            Playwright specs
+legacy/         original production storefront (gzip+base64) and its build script
+```
 
-This repository contains the storefront frontend only. The following capabilities are demo/mock implementations and must be connected to trusted backend services before accepting real customer orders or payments:
+## Deployment
 
-- Authentication is not production authentication and does not provide secure account management.
-- Cart, order, profile and address state is persisted in the browser's local storage; it is not a server-side source of truth.
-- Payments are not integrated; no real payment is collected.
-- Delivery PIN/serviceability checks, delivery-slot capacity and fulfilment operations are not connected.
-- Product inventory, prices, weights, stock, coupons and fees are sample values.
-- Subscription screens do not create recurring orders or charge customers.
-- Newsletter and support forms are mock frontend submissions.
-- Farm and batch-origin information is illustrative placeholder content and is not verified provenance.
+Vercel builds with `npm run build` and serves `dist/` (see `vercel.json`, which also adds security headers, immutable caching for hashed assets and SPA rewrites). Pull requests get Vercel preview deployments; production only changes when `main` changes.
 
-Do not describe the produce as certified organic or make chemical-free/safety claims without supporting evidence. Replace all sample data and connect the required backend, payment, inventory and fulfilment services before commercial launch.
+**Rollback:** in Vercel → Deployments, promote the previous production deployment ("Instant Rollback"), or revert the merge commit on `main`. The original single-file storefront is preserved in `legacy/` and can be rebuilt with `npm run build:legacy`.
 
-## QA notes
+Old hash links (`/#/product/3`, `/#/daily`, …) are redirected to the new clean URLs.
 
-The production-tested source was audited across 26 application routes. The latest automated checks reported no unlabeled form controls, duplicate element IDs or JSDOM runtime errors; cart, checkout-step rendering, pack variants and key account/storefront screens were smoke-tested.
+## Not live yet — read before launch
 
-Responsive behavior was checked against the mobile/tablet CSS breakpoints and reduced-motion rules. This was not a substitute for real-device, cross-browser or screen-reader testing.
+This is still a **preview store** until the FARMORA backend is connected:
 
-## Brand
-
-- Forest green: `#1c412d`
-- Leaf green: `#829b65`
-- Gold: `#dba64b`
-- Warm cream: `#f4f0e5`
-- Display type: Fraunces
-- Interface type: DM Sans
+- Accounts, baskets, orders, Daily Baskets, rewards, reviews and support requests are stored in the shopper's browser only. Passwords are never stored.
+- No payment is taken. Cash on delivery is shown; online payments are disabled.
+- Prices, stock, coupons, delivery zones, slots and fees are sample values (`src/data/seed.ts`).
+- Farm profiles and batch records are illustrative and are labelled "not verified". Never present them as verified provenance.
+- Do not describe produce as certified organic, chemical-free or pesticide-free without evidence.
+- Policy pages are drafts pending legal review.
