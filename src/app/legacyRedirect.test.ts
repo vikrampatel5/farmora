@@ -9,7 +9,7 @@ describe('legacy hash routes', () => {
     ['#/product/3', '/product/red-onions'],
     ['#/daily', '/daily-basket'],
     ['#/recipe/soup', '/recipes/garden-vegetable-soup'],
-    ['#/farm/mulshi', '/farms/mulshi'],
+    ['#/farm/panagar', '/farms/panagar'],
     ['#/batch/4', '/harvest/FM-DEMO-0004'],
     ['#/account/orders', '/account/orders'],
     ['#/account/overview', '/account'],

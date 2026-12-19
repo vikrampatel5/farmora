@@ -62,7 +62,7 @@ export function PinDialog() {
           value={value}
           onChange={(e) => setValue(e.target.value.replace(/\D/g, ''))}
           error={error ?? undefined}
-          hint="Demo delivery zones: Pune PIN codes starting 4110 (same-day) and 4111, 4120, 4121, 4124."
+          hint="Demo delivery zones: Jabalpur PIN codes starting 4820 (same-day) and nearby Jabalpur district PINs starting 4831, 4832, 4833."
           autoFocus
         />
         <Button type="submit" className="w-full" loading={checking}>

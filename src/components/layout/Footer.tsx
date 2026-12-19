@@ -42,7 +42,8 @@ export function Footer() {
         <div>
           <Logo inverse />
           <p className="mt-5 max-w-sm leading-relaxed text-[#c8d5c5]">
-            Growing a closer connection between the farm, the food and the families who enjoy it.
+            FARMORA is Ambika Farm's farm-to-home service, starting in Jabalpur, Madhya Pradesh. Growing a
+            closer connection between the farm, the food and the families who enjoy it.
           </p>
           <div className="mt-7 max-w-md">
             <p className="font-display text-xl text-cream">A little freshness in your inbox.</p>
@@ -80,7 +81,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/15">
         <div className="container-page flex flex-col gap-2 py-5 text-sm text-[#b8c7b5] sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} FARMORA. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} FARMORA by Ambika Farm. All rights reserved.</span>
           <span>Prices in INR · Sample catalogue</span>
           <span>Growing a fresher tomorrow.</span>
         </div>

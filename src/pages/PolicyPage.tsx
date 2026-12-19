@@ -13,7 +13,7 @@ const POLICIES: Record<string, { title: string; sections: [string, string][] }> 
     sections: [
       [
         'Where we deliver',
-        'We are starting with selected Pune PIN codes. Enter your PIN code in the header to check your area.',
+        'We are starting with selected PIN codes in Jabalpur, Madhya Pradesh, and will add more cities and states over time. Enter your PIN code in the header to check your area.',
       ],
       [
         'Slots',

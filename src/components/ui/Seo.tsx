@@ -3,7 +3,7 @@ import { useLocation } from 'react-router';
 
 const SITE = (import.meta.env.VITE_SITE_URL ?? 'https://farmora-neon.vercel.app').replace(/\/$/, '');
 const DEFAULT_DESCRIPTION =
-  'FARMORA brings seasonal fruits and vegetables from our own farms to your home. Shop fresh produce, build a Daily Basket and explore where your food grows.';
+  'FARMORA by Ambika Farm brings seasonal fruits and vegetables from our own farms to homes in Jabalpur. Shop fresh produce, build a Daily Basket and explore where your food grows.';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);

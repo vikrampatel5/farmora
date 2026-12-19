@@ -21,7 +21,7 @@ export function checkServiceability(pin: string): Serviceability {
       zoneName: null,
       sameDayAvailable: false,
       minimumOrder: 0,
-      message: `We don't deliver to ${pin} yet. We're starting with selected Pune areas.`,
+      message: `We don't deliver to ${pin} yet. We're starting with selected areas of Jabalpur, Madhya Pradesh.`,
     };
   }
   return {

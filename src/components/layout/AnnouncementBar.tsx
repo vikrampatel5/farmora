@@ -9,7 +9,11 @@ export function AnnouncementBar() {
         <span aria-hidden="true" className="hidden sm:inline">
           ·
         </span>
-        <span className="hidden sm:inline">
+        <span className="hidden sm:inline">Now delivering in Jabalpur</span>
+        <span aria-hidden="true" className="hidden md:inline">
+          ·
+        </span>
+        <span className="hidden md:inline">
           Free delivery on baskets above {money(pricingRules.freeDeliveryThreshold)}
         </span>
       </p>

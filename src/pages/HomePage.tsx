@@ -117,8 +117,8 @@ export default function HomePage() {
               Good food begins with <em className="font-medium text-leaf-700">good roots.</em>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#56665a]">
-              Seasonal vegetables, fruit and greens, grown on FARMORA's own farms and brought to your kitchen
-              in a delivery slot that suits you.
+              Seasonal vegetables, fruit and greens, grown on Ambika Farm's own fields and brought to kitchens
+              across Jabalpur in a delivery slot that suits you.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <ButtonLink to="/shop" size="lg">
@@ -283,7 +283,7 @@ export default function HomePage() {
                 tag: 'Grow',
                 icon: 'sprout' as const,
                 t: 'Grown with care',
-                d: 'Seasonal produce nurtured on FARMORA farms.',
+                d: 'Seasonal produce nurtured on Ambika Farm fields.',
               },
               {
                 n: '02',

@@ -22,10 +22,10 @@ const address = {
   label: 'Home' as const,
   name: 'Asha Patil',
   phone: '9876543210',
-  line1: '12 Lane, Kothrud',
+  line1: '12 Lane, Napier Town',
   landmark: '',
-  city: 'Pune',
-  pin: '411038',
+  city: 'Jabalpur',
+  pin: '482002',
 };
 
 async function rejects(p: Promise<unknown>): Promise<ApiError> {
@@ -155,7 +155,7 @@ describe('auth & authorization', () => {
 });
 
 describe('checkout', () => {
-  async function ready(pin = '411038') {
+  async function ready(pin = '482002') {
     await signUp();
     await cartApi.add(1, '1-1kg', 2);
     await cartApi.add(9, '9-1kg', 1);
@@ -169,12 +169,12 @@ describe('checkout', () => {
     const order = await ordersApi.place({ addressId, slotId: slot.id, paymentMethod: 'COD' }, 'key-1');
     expect(order.status).toBe('CONFIRMED');
     expect(order.pricing).toMatchObject({ subtotal: 205, deliveryFee: 29, handlingFee: 5, total: 239 });
-    expect(order.address.pin).toBe('411038');
+    expect(order.address.pin).toBe('482002');
     expect(order.slot.id).toBe(slot.id);
     expect(order.items.map((i) => i.sku)).toEqual(['FRM-001-1KG', 'FRM-009-1KG']);
     expect((await catalogApi.product(1)).variants.find((v) => v.id === '1-1kg')!.stock).toBe(38);
     expect((await cartApi.get()).lines).toHaveLength(0);
-    const after = (await deliveryApi.slots('411038')).find((s) => s.id === slot.id)!;
+    const after = (await deliveryApi.slots('482002')).find((s) => s.id === slot.id)!;
     expect(after.remaining).toBe(slot.remaining - 1);
   });
 
@@ -253,8 +253,8 @@ describe('checkout', () => {
   it('enforces the zone minimum order', async () => {
     await signUp();
     await cartApi.add(10, '10-1bunch', 1); // ₹15, outskirts minimum ₹199
-    const a = await accountApi.addAddress({ ...address, pin: '412105' });
-    const slot = (await deliveryApi.slots('412105')).find((s) => s.available)!;
+    const a = await accountApi.addAddress({ ...address, pin: '483220' });
+    const slot = (await deliveryApi.slots('483220')).find((s) => s.available)!;
     expect(
       (await rejects(ordersApi.place({ addressId: a.id, slotId: slot.id, paymentMethod: 'COD' }, 'k'))).code,
     ).toBe('BELOW_MINIMUM_ORDER');

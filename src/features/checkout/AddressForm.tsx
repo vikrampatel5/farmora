@@ -19,7 +19,7 @@ export function AddressForm({
 }) {
   const { register, handleSubmit, setError, formState } = useForm<AddressValues>({
     resolver: zodResolver(addressSchema),
-    defaultValues: { label: 'Home', city: 'Pune', landmark: '', ...defaults },
+    defaultValues: { label: 'Home', city: 'Jabalpur', landmark: '', ...defaults },
   });
   const e = formState.errors;
   return (

@@ -31,9 +31,9 @@ test('customer registers, shops, checks out and tracks an order to delivery', as
   await pinDialog.getByRole('textbox', { name: 'PIN code', exact: true }).fill('560001');
   await pinDialog.getByRole('button', { name: 'Check delivery' }).click();
   await expect(pinDialog.getByText(/don't deliver to 560001/)).toBeVisible();
-  await pinDialog.getByRole('textbox', { name: 'PIN code', exact: true }).fill('411038');
+  await pinDialog.getByRole('textbox', { name: 'PIN code', exact: true }).fill('482002');
   await pinDialog.getByRole('button', { name: 'Check delivery' }).click();
-  await expect(pinDialog.getByText(/we deliver to 411038/i)).toBeVisible();
+  await expect(pinDialog.getByText(/we deliver to 482002/i)).toBeVisible();
   await pinDialog.getByRole('button', { name: 'Close' }).click();
 
   // 8. Apply a valid coupon in the basket.
@@ -51,10 +51,12 @@ test('customer registers, shops, checks out and tracks an order to delivery', as
   await expect(page.getByRole('heading', { name: 'Checkout' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Full name', exact: true }).fill('Asha Patil');
   await page.getByRole('textbox', { name: 'Mobile number', exact: true }).fill('9876543210');
-  await page.getByRole('textbox', { name: 'House, street and area', exact: true }).fill('12 Lane 4, Kothrud');
-  await page.getByRole('textbox', { name: 'PIN code', exact: true }).fill('411038');
+  await page
+    .getByRole('textbox', { name: 'House, street and area', exact: true })
+    .fill('12 Lane 4, Napier Town');
+  await page.getByRole('textbox', { name: 'PIN code', exact: true }).fill('482002');
   await page.getByRole('button', { name: 'Save and use this address' }).click();
-  await expect(page.getByText(/we deliver to 411038/i)).toBeVisible();
+  await expect(page.getByText(/we deliver to 482002/i)).toBeVisible();
   await page.getByRole('button', { name: /Continue to delivery slot/ }).click();
 
   // 7. Choose a delivery slot (first open one).

@@ -15,8 +15,8 @@ describe('serviceability', () => {
   });
 
   it('knows same-day and scheduled-only zones', () => {
-    expect(checkServiceability('411001')).toMatchObject({ serviceable: true, sameDayAvailable: true });
-    expect(checkServiceability('412105')).toMatchObject({
+    expect(checkServiceability('482001')).toMatchObject({ serviceable: true, sameDayAvailable: true });
+    expect(checkServiceability('483220')).toMatchObject({
       serviceable: true,
       sameDayAvailable: false,
       minimumOrder: 199,
@@ -32,7 +32,7 @@ describe('slots', () => {
   });
 
   it('only opens same-day slots that start at least 3 hours from now', () => {
-    const today = listSlots('411001', nineAmIst, {}).filter((s) => s.sameDay);
+    const today = listSlots('482001', nineAmIst, {}).filter((s) => s.sameDay);
     expect(today.map((s) => [s.label, s.available])).toEqual([
       ['7 AM – 10 AM', false],
       ['10 AM – 1 PM', false],
@@ -42,13 +42,13 @@ describe('slots', () => {
   });
 
   it('skips today entirely in scheduled-only zones', () => {
-    const slots = listSlots('412105', nineAmIst, {});
+    const slots = listSlots('483220', nineAmIst, {});
     expect(slots.some((s) => s.date === '2026-12-18')).toBe(false);
     expect(slots[0]!.date).toBe('2026-12-19');
   });
 
   it('marks a slot unavailable once its capacity is booked', () => {
-    const slots = listSlots('411001', nineAmIst, { '2026-12-19_07-10': 12, '2026-12-19_10-13': 11 });
+    const slots = listSlots('482001', nineAmIst, { '2026-12-19_07-10': 12, '2026-12-19_10-13': 11 });
     expect(slots.find((s) => s.id === '2026-12-19_07-10')).toMatchObject({ remaining: 0, available: false });
     expect(slots.find((s) => s.id === '2026-12-19_10-13')).toMatchObject({ remaining: 1, available: true });
   });

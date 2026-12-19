@@ -1,6 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
 
+// Axe reads colours as they are drawn, so a card still fading in fails contrast at random.
+// The site turns animations off for reduced motion; scan with that on to see final colours.
+test.use({ reducedMotion: 'reduce' });
+
 const pages = [
   '/',
   '/shop',

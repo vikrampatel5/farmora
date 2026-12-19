@@ -65,7 +65,7 @@ export const seedProducts: SeedProduct[] = [
     image: unsplash('photo-1546094096-0df4bcaaa337'),
     imageAlt: 'Ripe red desi tomatoes',
     description: 'Fresh tomatoes for everyday cooking, salads and sauces.',
-    origin: 'Pune district',
+    origin: 'Jabalpur district',
     storage: 'Store in a cool, dry place.',
     featured: true,
     defaultVariant: '500 g',
@@ -86,7 +86,7 @@ export const seedProducts: SeedProduct[] = [
     image: unsplash('photo-1518977676601-b53f82aba655'),
     imageAlt: 'A pile of fresh potatoes',
     description: 'A versatile kitchen staple for curries, snacks and sides.',
-    origin: 'Pune district',
+    origin: 'Jabalpur district',
     storage: 'Keep in a cool, dark place.',
     featured: true,
     defaultVariant: '1 kg',
@@ -107,7 +107,7 @@ export const seedProducts: SeedProduct[] = [
     image: unsplash('photo-1508747703725-719777637510'),
     imageAlt: 'Red onions with papery skins',
     description: 'A daily essential for flavourful home-cooked meals.',
-    origin: 'Maharashtra',
+    origin: 'Madhya Pradesh',
     storage: 'Store in a dry, ventilated area.',
     featured: true,
     defaultVariant: '1 kg',
@@ -148,7 +148,7 @@ export const seedProducts: SeedProduct[] = [
     image: unsplash('photo-1445282768818-728615cc910a'),
     imageAlt: 'Orange carrots with green tops',
     description: 'Crunchy carrots for salads, juices and everyday cooking.',
-    origin: 'Maharashtra',
+    origin: 'Madhya Pradesh',
     storage: 'Refrigerate in a produce bag.',
     featured: false,
     defaultVariant: '500 g',
@@ -190,7 +190,7 @@ export const seedProducts: SeedProduct[] = [
     image: unsplash('photo-1571771894821-ce9b6c11b08e'),
     imageAlt: 'A hand of yellow bananas',
     description: 'A convenient fruit snack for the whole family.',
-    origin: 'Maharashtra',
+    origin: 'Madhya Pradesh',
     storage: 'Ripen at room temperature.',
     featured: false,
     defaultVariant: '6 pcs',
@@ -231,7 +231,7 @@ export const seedProducts: SeedProduct[] = [
     image: unsplash('photo-1547514701-42782101795e'),
     imageAlt: 'Whole and halved oranges',
     description: 'Juicy oranges for a fresh fruit bowl or morning juice.',
-    origin: 'Maharashtra',
+    origin: 'Madhya Pradesh',
     storage: 'Keep cool and dry.',
     featured: false,
     defaultVariant: '1 kg',
@@ -292,7 +292,7 @@ export const seedProducts: SeedProduct[] = [
     image: unsplash('photo-1568584711075-3d021a7c3ca3'),
     imageAlt: 'A whole white cauliflower',
     description: 'A versatile vegetable for sabzi, parathas and roasting.',
-    origin: 'Maharashtra',
+    origin: 'Madhya Pradesh',
     storage: 'Refrigerate in a breathable bag.',
     featured: false,
     defaultVariant: '1 pc',
@@ -332,7 +332,7 @@ export const seedProducts: SeedProduct[] = [
     image: unsplash('photo-1541344999736-83eca272f6fc'),
     imageAlt: 'Pomegranates with ruby-red arils',
     description: 'Ruby-red pomegranate arils for snacks, salads and juices.',
-    origin: 'Maharashtra',
+    origin: 'Madhya Pradesh',
     storage: 'Keep cool and dry.',
     featured: false,
     defaultVariant: '2 pcs',
@@ -347,18 +347,18 @@ export const seedProducts: SeedProduct[] = [
 
 export const farms: Farm[] = [
   {
-    slug: 'mulshi',
-    name: 'Mulshi Fields',
-    area: 'Mulshi, Pune district',
+    slug: 'panagar',
+    name: 'Panagar Fields',
+    area: 'Panagar, Jabalpur district',
     crops: ['Leafy greens', 'Cucumbers', 'Seasonal vegetables'],
     image: unsplash('photo-1500382017468-9049fed747ef'),
-    description: 'A sample FARMORA farm profile showing the growing-place story and crop range.',
+    description: 'A sample Ambika Farm profile showing the growing-place story and crop range.',
     verified: false,
   },
   {
-    slug: 'haveli',
-    name: 'Haveli Harvest Plot',
-    area: 'Haveli, Pune district',
+    slug: 'sihora',
+    name: 'Sihora Harvest Plot',
+    area: 'Sihora, Jabalpur district',
     crops: ['Tomatoes', 'Brinjal', 'Chillies'],
     image: unsplash('photo-1592982537447-6f2a6a0c8e3f'),
     description: 'An illustrative profile for crop stories and harvest information.',
@@ -367,7 +367,7 @@ export const farms: Farm[] = [
   {
     slug: 'greens',
     name: 'Greenhouse Greens',
-    area: 'Pune region',
+    area: 'Jabalpur region',
     crops: ['Spinach', 'Coriander', 'Leafy greens'],
     image: unsplash('photo-1585320806297-9794b3e4eeae'),
     description: 'An example protected growing space for leafy greens and regular harvest windows.',
@@ -377,12 +377,12 @@ export const farms: Farm[] = [
 
 /** Which sample farm illustrates which product (none of these links are verified). */
 export const productFarm: Record<number, string> = {
-  1: 'haveli',
+  1: 'sihora',
   4: 'greens',
-  6: 'mulshi',
+  6: 'panagar',
   10: 'greens',
-  11: 'haveli',
-  13: 'haveli',
+  11: 'sihora',
+  13: 'sihora',
 };
 
 export const harvestCalendar: HarvestCalendarEntry[] = [
@@ -520,10 +520,10 @@ export interface DeliveryZone {
 
 /** Demo zones only. The real list comes from the backend's delivery-zone admin. */
 export const deliveryZones: DeliveryZone[] = [
-  { name: 'Pune city (demo zone)', pinPrefixes: ['4110'], sameDay: true, minimumOrder: 99 },
+  { name: 'Jabalpur city (demo zone)', pinPrefixes: ['4820'], sameDay: true, minimumOrder: 99 },
   {
-    name: 'Pune outskirts (demo zone)',
-    pinPrefixes: ['4111', '4120', '4121', '4124'],
+    name: 'Jabalpur district (demo zone)',
+    pinPrefixes: ['4831', '4832', '4833'],
     sameDay: false,
     minimumOrder: 199,
   },
