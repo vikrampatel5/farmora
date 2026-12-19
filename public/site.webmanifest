@@ -1,0 +1,21 @@
+{
+  "name": "FARMORA — From Farms to Your Home",
+  "short_name": "FARMORA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffefa",
+  "theme_color": "#1c412d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "description": "FARMORA by Ambika Farm: seasonal produce from our own farms, delivered in Jabalpur, Madhya Pradesh."
+}
