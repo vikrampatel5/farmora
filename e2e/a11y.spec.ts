@@ -42,10 +42,16 @@ for (const path of pages) {
 
 test('pages do not scroll sideways on a phone', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'mobile only');
-  for (const path of ['/', '/shop', '/product/desi-tomatoes', '/daily-basket', '/login']) {
-    await page.goto(path);
-    await page.locator('main h1').first().waitFor();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow, path).toBeLessThanOrEqual(0);
+  // The test phone's own width, then 320px for the smallest phones still in use.
+  for (const width of [page.viewportSize()!.width, 320]) {
+    await page.setViewportSize({ width, height: 700 });
+    for (const path of ['/', '/shop', '/product/desi-tomatoes', '/daily-basket', '/checkout', '/login']) {
+      await page.goto(path);
+      await page.locator('main h1').first().waitFor();
+      // Compare with the device width: on a phone the layout viewport widens to fit content,
+      // so innerWidth alone would hide the overflow.
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scrollWidth, `${path} at ${width}px`).toBeLessThanOrEqual(width);
+    }
   }
 });

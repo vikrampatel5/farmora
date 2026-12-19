@@ -54,11 +54,11 @@ export function Header() {
         scrolled ? 'border-line shadow-[0_6px_24px_#1c412d10]' : 'border-transparent',
       )}
     >
-      <div className="container-page flex h-[72px] items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      <div className="container-page flex h-[72px] items-center justify-between gap-2 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-2">
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full text-forest hover:bg-sage xl:hidden"
+            className="-ml-1.5 grid size-11 shrink-0 place-items-center rounded-full text-forest hover:bg-sage sm:ml-0 xl:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="primary-nav"
@@ -66,7 +66,7 @@ export function Header() {
           >
             <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
           </button>
-          <Link to="/" aria-label="FARMORA home" className="rounded-lg">
+          <Link to="/" aria-label="FARMORA home" className="min-w-0 rounded-lg">
             <Logo />
           </Link>
         </div>
@@ -93,10 +93,10 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             type="button"
-            className={clsx(iconBtn, 'inline-flex px-2.5 sm:px-3')}
+            className={clsx(iconBtn, 'inline-flex w-11 justify-center px-0 sm:w-auto sm:px-3')}
             onClick={openSearch}
             aria-label="Search produce"
           >
@@ -130,12 +130,12 @@ export function Header() {
           <button
             type="button"
             onClick={openCart}
-            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-forest px-3.5 text-sm font-semibold text-white transition hover:bg-forest-700 sm:px-4"
+            className="relative inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-forest text-sm font-semibold text-white transition hover:bg-forest-700 sm:px-4"
             aria-label={`Basket, ${plural(count, 'item')}`}
           >
             <Icon name="bag" size={18} />
             <span className="hidden sm:inline">Basket</span>
-            <span className="grid min-w-6 place-items-center rounded-full bg-gold px-1.5 text-xs font-bold text-forest-900 tabular-nums">
+            <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-forest-900 tabular-nums ring-2 ring-paper sm:static sm:min-w-6 sm:px-1.5 sm:text-xs sm:ring-0">
               {count}
             </span>
           </button>

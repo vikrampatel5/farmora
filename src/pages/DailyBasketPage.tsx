@@ -122,7 +122,7 @@ export default function DailyBasketPage() {
         title={editing ? `Edit “${editing.name}”` : 'Your Daily Basket.'}
         intro="Choose your essentials and how often you'd like them. Pause, skip or change your basket whenever plans change."
       />
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <section className="rounded-3xl border border-line bg-white p-6">
             <h2 className="display text-2xl">Basket preferences</h2>

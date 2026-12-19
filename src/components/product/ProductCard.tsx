@@ -26,7 +26,7 @@ export function ProductCard({ product, priority }: { product: Product; priority?
           maxWidth={640}
           className="size-full object-cover transition duration-700 group-hover:scale-105"
         />
-        <span className="absolute top-3 left-3 max-w-[calc(100%-4.25rem)] truncate rounded-full bg-paper/95 px-2.5 py-1 text-[0.68rem] font-bold tracking-[0.08em] text-forest uppercase">
+        <span className="absolute top-3 left-3 max-w-[calc(100%-4.25rem)] truncate rounded-full bg-paper/95 px-2.5 py-1 text-[0.7rem] font-bold text-forest sm:text-[0.68rem] sm:tracking-[0.08em] sm:uppercase">
           {out ? 'Sold out' : product.badge}
         </span>
         {product.stockStatus === 'LOW_STOCK' && (

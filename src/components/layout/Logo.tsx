@@ -13,10 +13,12 @@ export function LogoMark({ size = 40, className }: { size?: number; className?: 
 
 export function Logo({ inverse }: { inverse?: boolean }) {
   return (
-    <span className={`flex items-center gap-2.5 ${inverse ? 'text-cream' : 'text-forest'}`}>
-      <LogoMark size={40} className="shrink-0" />
+    <span className={`flex items-center gap-2 sm:gap-2.5 ${inverse ? 'text-cream' : 'text-forest'}`}>
+      <LogoMark size={40} className="size-9 shrink-0 sm:size-10" />
       <span className="leading-none">
-        <span className="block text-xl font-extrabold tracking-[0.08em] sm:text-[1.4rem]">FARMORA</span>
+        <span className="block text-lg font-extrabold tracking-[0.06em] sm:text-[1.4rem] sm:tracking-[0.08em]">
+          FARMORA
+        </span>
         <span
           className={`mt-1 hidden text-[0.6rem] sm:block font-bold tracking-[0.2em] ${inverse ? 'text-[#c6d9a9]' : 'text-leaf-700'}`}
         >
