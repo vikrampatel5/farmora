@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OUTPUT_DIR="${ROOT}/dist"
+OUTPUT_DIR="${ROOT}/../dist-legacy"
 PAYLOAD="${ROOT}/storefront.html.gz.b64"
 
 if [[ ! -f "${PAYLOAD}" ]]; then
