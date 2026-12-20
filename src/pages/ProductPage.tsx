@@ -21,6 +21,7 @@ import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { Seo } from '@/components/ui/Seo';
 import { LoadingRegion, Skeleton } from '@/components/ui/Skeleton';
 import { useCartActions } from '@/features/cart/hooks';
+import { flyToBasket } from '@/lib/flyToBasket';
 import { useProduct, useRecommendations } from '@/features/catalog/hooks';
 import { useRecentlyViewed } from '@/features/catalog/useRecentlyViewed';
 import { usePin, useServiceability } from '@/features/delivery/hooks';
@@ -321,7 +322,7 @@ function ProductView({ slug }: { slug: string }) {
 
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <div className="relative overflow-hidden rounded-3xl bg-cream">
+          <div data-product-image className="relative overflow-hidden rounded-3xl bg-cream">
             <Img
               src={product.image}
               alt={product.imageAlt}
@@ -342,6 +343,11 @@ function ProductView({ slug }: { slug: string }) {
             {product.categoryName} · {product.badge}
           </span>
           <h1 className="display mt-3 text-4xl leading-[1.05] md:text-5xl">{product.name}</h1>
+          {product.localName && (
+            <p lang="hi" className="mt-1.5 text-xl font-semibold text-leaf-700">
+              {product.localName}
+            </p>
+          )}
           <div className="mt-4">
             <Price price={variant.price} mrp={variant.mrp} size="lg" />
             <p className="mt-1 text-sm text-muted">for {variant.label}</p>
@@ -400,15 +406,16 @@ function ProductView({ slug }: { slug: string }) {
               className="flex-1"
               disabled={out}
               loading={add.isPending}
-              onClick={() =>
+              onClick={() => {
+                flyToBasket(document.querySelector('[data-product-image] img'));
                 add.mutate({
                   productId: product.id,
                   variantId: variant.id,
                   quantity: qty,
                   name: product.name,
                   label: variant.label,
-                })
-              }
+                });
+              }}
             >
               {out ? 'Currently unavailable' : `Add to basket · ${money(variant.price * qty)}`}
             </Button>

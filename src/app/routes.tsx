@@ -17,6 +17,7 @@ const FarmsPage = lazy(() => import('@/pages/FarmsPage'));
 const FarmPage = lazy(() => import('@/pages/FarmPage'));
 const HarvestPage = lazy(() => import('@/pages/HarvestPage'));
 const BatchPage = lazy(() => import('@/pages/BatchPage'));
+const SeasonsPage = lazy(() => import('@/pages/SeasonsPage'));
 const SupportPage = lazy(() => import('@/pages/SupportPage'));
 const PolicyPage = lazy(() => import('@/pages/PolicyPage'));
 const WishlistPage = lazy(() => import('@/pages/WishlistPage'));
@@ -58,6 +59,7 @@ export const routes: RouteObject[] = [
       { path: 'farm/:slug', element: <RedirectParam to={(p) => `/farms/${p.slug}`} /> },
       { path: 'harvest', element: <HarvestPage /> },
       { path: 'harvest/:batch', element: <BatchPage /> },
+      { path: 'seasons', element: <SeasonsPage /> },
       { path: 'support', element: <SupportPage /> },
       { path: 'policy/:which', element: <PolicyPage /> },
       { path: 'wishlist', element: <WishlistPage /> },

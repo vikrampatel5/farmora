@@ -79,6 +79,28 @@ Vercel builds with `npm run build` and serves `dist/` (see `vercel.json`, which 
 
 Old hash links (`/#/product/3`, `/#/daily`, …) are redirected to the new clean URLs.
 
+**Service worker (offline + install):** `public/sw.js` is registered in production builds only. It caches the app shell, hashed `/assets/*` files and product photos; it never caches API calls. Vercel serves `sw.js` with `Cache-Control: no-cache`, so a new deploy reaches phones on their next visit. If it ever misbehaves, replace `public/sw.js` with this and deploy:
+
+```js
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', () =>
+  self.registration
+    .unregister()
+    .then(() => self.clients.matchAll())
+    .then((cs) => cs.forEach((c) => c.navigate(c.url))),
+);
+```
+
+## Shopper experience features
+
+- **Hindi / English** switch in the top bar (`src/i18n/`). Covers navigation, shop, product cards, basket, home and the new sections; deeper pages are English for now. Products carry `localName` (Hindi) and `searchTerms` (e.g. "tamatar") so search works in both.
+- **Voice search** in the search dialog, using the browser's own speech input (Hindi on Chrome for Android). Shown only where supported.
+- **Farm stories, "Picked today", seasonal calendar (`/seasons`)** with content in `src/data/experience.ts`. Photos and harvest times are placeholders until Ambika Farm supplies real ones.
+- **Quick view** sheet and **fly-to-basket** animation (skipped when the phone asks for reduced motion).
+- **Recipe cooking mode**: large step-by-step view that keeps the screen awake where supported.
+- **Send basket on WhatsApp**: set `VITE_WHATSAPP_NUMBER` (digits with country code) in Vercel to send lists straight to the farm's WhatsApp; without it the shopper picks the chat.
+- **Installable app**: manifest icons, shortcuts and an install prompt.
+
 ## Not live yet — read before launch
 
 This is still a **preview store** until the FARMORA backend is connected:

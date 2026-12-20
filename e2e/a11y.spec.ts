@@ -13,6 +13,7 @@ const pages = [
   '/daily-basket',
   '/farms',
   '/harvest',
+  '/seasons',
   '/recipes/garden-vegetable-soup',
   '/support',
   '/login',

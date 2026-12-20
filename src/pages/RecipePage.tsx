@@ -9,6 +9,7 @@ import { Notice } from '@/components/ui/Notice';
 import { Seo } from '@/components/ui/Seo';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useCartActions } from '@/features/cart/hooks';
+import { CookMode } from '@/features/experience/CookMode';
 import { useProducts, useRecipe } from '@/features/catalog/hooks';
 import { money } from '@/lib/format';
 import NotFoundPage from './NotFoundPage';
@@ -91,6 +92,9 @@ export default function RecipePage() {
           >
             <Icon name="basket" size={18} /> Add all ingredients · {money(total)}
           </Button>
+          <div className="mt-3">
+            <CookMode title={recipe.name} steps={recipe.steps} />
+          </div>
           <h2 className="display mt-10 text-2xl">Method</h2>
           <ol className="mt-4 space-y-4">
             {recipe.steps.map((s, i) => (

@@ -11,6 +11,7 @@ const cols = [
       ['/daily-basket', 'Daily Basket'],
       ['/farms', 'Our farms'],
       ['/harvest', 'Harvest records'],
+      ['/seasons', 'Seasonal calendar'],
       ['/recipes', 'Recipes'],
     ],
   },

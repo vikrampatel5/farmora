@@ -11,8 +11,11 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { useSession } from '@/features/auth/hooks';
 import { useCart } from '@/features/cart/hooks';
+import { useProducts } from '@/features/catalog/hooks';
 import { usePin, useServiceability } from '@/features/delivery/hooks';
+import { useT } from '@/i18n';
 import { plural } from '@/lib/format';
+import { basketMessage, whatsappUrl } from '@/lib/whatsapp';
 import { CartLineItem } from './CartLineItem';
 import { FreeDeliveryProgress, PriceBreakdown } from './CartSummary';
 import { CouponForm } from './CouponForm';
@@ -28,6 +31,8 @@ export function CartDrawer() {
   const [saving, setSaving] = useState(false);
   const [listName, setListName] = useState('');
   const open = panel === 'cart';
+  const { t } = useT();
+  const { data: catalogue } = useProducts({ size: 100 });
   const count = cart?.pricing.itemCount ?? 0;
 
   const saveList = async (e: FormEvent) => {
@@ -48,7 +53,7 @@ export function CartDrawer() {
       open={open}
       onClose={close}
       variant="drawer"
-      title="Your basket"
+      title={t('cart.title')}
       description={cart ? `${plural(count, 'item')} · ${plural(cart.lines.length, 'product')}` : undefined}
       footer={
         cart && cart.lines.length > 0 ? (
@@ -62,8 +67,25 @@ export function CartDrawer() {
                 navigate('/checkout');
               }}
             >
-              Continue to checkout <Icon name="arrow" size={18} />
+              {t('cart.checkout')} <Icon name="arrow" size={18} />
             </Button>
+            <a
+              href={whatsappUrl(
+                basketMessage(cart, {
+                  pin,
+                  localNames: Object.fromEntries(
+                    (catalogue?.items ?? []).filter((p) => p.localName).map((p) => [p.id, p.localName!]),
+                  ),
+                }),
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t('cart.whatsappHint')}
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#25d366]/50 bg-[#f1fbf4] text-sm font-semibold text-[#0f5a2c] transition hover:border-[#25d366]"
+            >
+              <Icon name="whatsapp" size={18} /> {t('cart.whatsapp')}
+              <span className="sr-only"> (opens WhatsApp)</span>
+            </a>
           </div>
         ) : undefined
       }
@@ -84,14 +106,14 @@ export function CartDrawer() {
         <ErrorState message="Your basket could not be loaded." onRetry={() => refetch()} />
       ) : cart.lines.length === 0 ? (
         <EmptyState
-          title="Your basket is ready for goodness."
+          title={t('cart.emptyTitle')}
           action={
             <ButtonLink to="/shop" onClick={close}>
-              Shop fresh produce
+              {t('cart.shop')}
             </ButtonLink>
           }
         >
-          Add produce to see pack sizes, quantities and delivery costs here.
+          {t('cart.emptyText')}
         </EmptyState>
       ) : (
         <div className="space-y-4">

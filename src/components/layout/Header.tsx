@@ -7,15 +7,17 @@ import { useSession } from '@/features/auth/hooks';
 import { useCart } from '@/features/cart/hooks';
 import { usePin } from '@/features/delivery/hooks';
 import { useWishlist } from '@/features/wishlist/hooks';
+import { useT, type MessageKey } from '@/i18n';
 import { plural } from '@/lib/format';
+import { LanguageToggle } from './LanguageToggle';
 import { Logo } from './Logo';
 
-export const NAV = [
-  { to: '/shop', label: 'Shop' },
-  { to: '/collections', label: 'Collections' },
-  { to: '/daily-basket', label: 'Daily Basket' },
-  { to: '/farms', label: 'Our Farms' },
-  { to: '/recipes', label: 'Recipes' },
+export const NAV: { to: string; label: MessageKey }[] = [
+  { to: '/shop', label: 'nav.shop' },
+  { to: '/collections', label: 'nav.collections' },
+  { to: '/daily-basket', label: 'nav.daily' },
+  { to: '/farms', label: 'nav.farms' },
+  { to: '/recipes', label: 'nav.recipes' },
 ];
 
 const iconBtn =
@@ -27,6 +29,7 @@ export function Header() {
   const { data: wishlist } = useWishlist();
   const { data: session } = useSession();
   const [pin] = usePin();
+  const { t } = useT();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -59,7 +62,7 @@ export function Header() {
           <button
             type="button"
             className="-ml-1.5 grid size-11 shrink-0 place-items-center rounded-full text-forest hover:bg-sage sm:ml-0 xl:hidden"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
             aria-expanded={menuOpen}
             aria-controls="primary-nav"
             onClick={() => setMenuOpen((v) => !v)}
@@ -86,7 +89,7 @@ export function Header() {
                     )
                   }
                 >
-                  {n.label}
+                  {t(n.label)}
                 </NavLink>
               </li>
             ))}
@@ -98,7 +101,7 @@ export function Header() {
             type="button"
             className={clsx(iconBtn, 'inline-flex w-11 justify-center px-0 sm:w-auto sm:px-3')}
             onClick={openSearch}
-            aria-label="Search produce"
+            aria-label={t('nav.search')}
           >
             <Icon name="search" size={18} />
             <span className="hidden 2xl:inline">Search</span>
@@ -110,7 +113,7 @@ export function Header() {
             aria-label={pin ? `Delivery PIN ${pin}. Change` : 'Set delivery PIN code'}
           >
             <Icon name="pin" size={18} />
-            <span>{pin ?? 'Set PIN'}</span>
+            <span>{pin ?? t('nav.setPin')}</span>
           </button>
           <button
             type="button"
@@ -124,17 +127,18 @@ export function Header() {
           <Link to={session?.user ? '/account' : '/login'} className={clsx(iconBtn, 'hidden md:inline-flex')}>
             <Icon name="user" size={18} />
             <span className="max-w-24 truncate">
-              {session?.user ? session.user.name.split(' ')[0] : 'Sign in'}
+              {session?.user ? session.user.name.split(' ')[0] : t('nav.signIn')}
             </span>
           </Link>
           <button
             type="button"
             onClick={openCart}
+            data-basket-target="header"
             className="relative inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-forest text-sm font-semibold text-white transition hover:bg-forest-700 sm:px-4"
             aria-label={`Basket, ${plural(count, 'item')}`}
           >
             <Icon name="bag" size={18} />
-            <span className="hidden sm:inline">Basket</span>
+            <span className="hidden sm:inline">{t('nav.basket')}</span>
             <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-forest-900 tabular-nums ring-2 ring-paper sm:static sm:min-w-6 sm:px-1.5 sm:text-xs sm:ring-0">
               {count}
             </span>
@@ -160,17 +164,18 @@ export function Header() {
                     )
                   }
                 >
-                  {n.label}
+                  {t(n.label)}
                 </NavLink>
               </li>
             ))}
             <li className="mt-2 flex flex-wrap gap-2 border-t border-line pt-4">
               <button type="button" onClick={openPin} className={clsx(iconBtn, 'inline-flex')}>
-                <Icon name="pin" size={18} /> {pin ? `Delivering to ${pin}` : 'Set delivery PIN'}
+                <Icon name="pin" size={18} /> {pin ? t('nav.deliveringTo', { pin }) : t('nav.setDeliveryPin')}
               </button>
               <Link to={session?.user ? '/account' : '/login'} className={clsx(iconBtn, 'inline-flex')}>
-                <Icon name="user" size={18} /> {session?.user ? 'My account' : 'Sign in'}
+                <Icon name="user" size={18} /> {session?.user ? t('nav.myAccount') : t('nav.signIn')}
               </Link>
+              <LanguageToggle className="h-11 border-line bg-white text-sm text-forest hover:border-leaf" />
             </li>
           </ul>
         </nav>

@@ -10,13 +10,9 @@ import { Icon } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Seo } from '@/components/ui/Seo';
 import { useCategories, useProducts } from '@/features/catalog/hooks';
+import { useCategoryLabel, useT } from '@/i18n';
 
-const SORTS: { value: ProductSort; label: string }[] = [
-  { value: 'featured', label: 'Featured' },
-  { value: 'price_asc', label: 'Price: low to high' },
-  { value: 'price_desc', label: 'Price: high to low' },
-  { value: 'name', label: 'Name A–Z' },
-];
+const SORTS: ProductSort[] = ['featured', 'price_asc', 'price_desc', 'name'];
 
 export default function ShopPage() {
   const { category = 'all' } = useParams();
@@ -27,6 +23,8 @@ export default function ShopPage() {
   const page = Number(params.get('page') ?? 0);
   const [text, setText] = useState(q);
   const { data: categories = [] } = useCategories();
+  const { t } = useT();
+  const catLabel = useCategoryLabel();
   const current = categories.find((c) => c.slug === category);
   const products = useProducts({ q, category, sort, inStock, page, size: 24 });
 
@@ -87,12 +85,9 @@ export default function ShopPage() {
         ]}
       />
       <PageHeader
-        eyebrow="FARMORA market"
-        title={current ? current.name : 'Shop fresh produce.'}
-        intro={
-          current?.description ??
-          "Browse vegetables, fruits, leafy greens and seasonal farm picks, all grown on Ambika Farm's fields."
-        }
+        eyebrow={t('shop.eyebrow')}
+        title={current ? catLabel(current.slug, current.name) : t('shop.title')}
+        intro={current?.description ?? t('shop.intro')}
       />
 
       <div className="-mx-4 mb-6 border-b border-line bg-paper/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 md:sticky md:top-[72px] md:z-20 lg:mx-0 lg:rounded-2xl lg:border lg:px-4">
@@ -109,7 +104,7 @@ export default function ShopPage() {
                   className={chip(category === 'all')}
                   aria-current={category === 'all' ? 'page' : undefined}
                 >
-                  All produce
+                  {t('cat.all')}
                 </Link>
               </li>
               {categories.map((c) => (
@@ -119,7 +114,7 @@ export default function ShopPage() {
                     className={chip(category === c.slug)}
                     aria-current={category === c.slug ? 'page' : undefined}
                   >
-                    {c.name}
+                    {catLabel(c.slug, c.name)}
                   </Link>
                 </li>
               ))}
@@ -128,7 +123,7 @@ export default function ShopPage() {
           <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
             <div className="relative col-span-2 sm:w-60">
               <label htmlFor="shop-search" className="sr-only">
-                Search produce
+                {t('shop.searchLabel')}
               </label>
               <Icon
                 name="search"
@@ -140,12 +135,12 @@ export default function ShopPage() {
                 type="search"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Search produce…"
+                placeholder={t('shop.search')}
                 className="h-11 w-full rounded-full border border-line bg-white pr-3 pl-10 text-[0.95rem] focus:border-leaf focus:ring-3 focus:ring-leaf/25 focus:outline-none"
               />
             </div>
             <label htmlFor="shop-sort" className="sr-only">
-              Sort products
+              {t('shop.sortLabel')}
             </label>
             <select
               id="shop-sort"
@@ -154,8 +149,8 @@ export default function ShopPage() {
               className="h-11 min-w-0 rounded-full border border-line bg-white px-4 text-[0.95rem] text-forest focus:border-leaf focus:ring-3 focus:ring-leaf/25 focus:outline-none"
             >
               {SORTS.map((s) => (
-                <option key={s.value} value={s.value}>
-                  {s.label}
+                <option key={s} value={s}>
+                  {t(`shop.sort.${s}`)}
                 </option>
               ))}
             </select>
@@ -166,7 +161,7 @@ export default function ShopPage() {
                 onChange={(e) => update('inStock', e.target.checked ? '1' : null)}
                 className="size-4 accent-forest"
               />
-              In stock
+              {t('shop.inStock')}
             </label>
           </div>
         </div>
@@ -175,12 +170,12 @@ export default function ShopPage() {
       <div className="mb-4 flex items-center justify-between text-sm text-muted">
         <p aria-live="polite">
           {products.isLoading
-            ? 'Loading produce…'
-            : `${total} ${total === 1 ? 'product' : 'products'}${q ? ` for “${q}”` : ''}`}
+            ? t('shop.loading')
+            : `${t(total === 1 ? 'shop.count.one' : 'shop.count.other', { n: total })}${q ? ` · “${q}”` : ''}`}
         </p>
         {filtersActive && (
           <Link to="/shop" className="font-semibold text-forest underline-offset-4 hover:underline">
-            Clear filters
+            {t('shop.clear')}
           </Link>
         )}
       </div>

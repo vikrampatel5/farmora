@@ -8,7 +8,7 @@ describe('routing', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: /good food begins with good roots/i }),
     ).toBeInTheDocument();
-    expect(await screen.findByRole('link', { name: 'Desi Tomatoes' })).toBeInTheDocument();
+    expect((await screen.findAllByRole('link', { name: 'Desi Tomatoes' })).length).toBeGreaterThan(0);
     await waitFor(() => expect(document.title).toBe('FARMORA — From Farms to Your Home'));
   });
 
@@ -36,7 +36,7 @@ describe('shopping', () => {
     const { user } = renderApp('/shop');
     await screen.findByText('14 products');
     await user.type(screen.getByRole('searchbox', { name: /search produce/i }), 'spin');
-    expect(await screen.findByText('1 product for “spin”')).toBeInTheDocument();
+    expect(await screen.findByText('1 product · “spin”')).toBeInTheDocument();
   });
 
   it('adds a product from its card and updates the basket count', async () => {
@@ -108,5 +108,48 @@ describe('authentication', () => {
     await user.type(screen.getByLabelText(/create a password/i), 'freshveg123');
     await user.click(screen.getByRole('button', { name: 'Create account' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/account'));
+  });
+});
+
+describe('local experience', () => {
+  it('switches the interface and product names to Hindi', async () => {
+    const { user } = renderApp('/shop');
+    await screen.findByText('14 products');
+    await user.click(screen.getAllByRole('button', { name: /हिंदी में देखें/ })[0]!);
+    expect(await screen.findByRole('heading', { level: 1, name: 'ताज़ी सब्ज़ियाँ और फल।' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'टमाटर' })).toBeInTheDocument();
+    expect(screen.getByText('14 चीज़ें')).toBeInTheDocument();
+    await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
+    window.localStorage.clear();
+  });
+
+  it('finds produce by its Hindi or transliterated name', async () => {
+    renderApp('/shop?q=tamatar');
+    expect(await screen.findByText('1 product · “tamatar”')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Desi Tomatoes' })).toBeInTheDocument();
+  });
+
+  it('adds a chosen pack size from quick view', async () => {
+    const { user } = renderApp('/shop');
+    await user.click(await screen.findByRole('button', { name: 'Quick view: Desi Tomatoes' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Desi Tomatoes' });
+    await user.click(within(sheet).getByRole('radio', { name: /1 kg/ }));
+    await user.click(within(sheet).getByRole('button', { name: /add to basket · ₹60/i }));
+    expect(await screen.findByRole('button', { name: 'Basket, 1 item' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: 'Desi Tomatoes' })).not.toBeInTheDocument(),
+    );
+  });
+
+  it('shows the seasonal calendar with produce we sell linked to the shop', async () => {
+    const { user } = renderApp('/seasons');
+    expect(await screen.findByRole('heading', { level: 1, name: 'What grows when.' })).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /Jan/ }));
+    const panel = screen.getByRole('tabpanel');
+    expect(within(panel).getByRole('link', { name: /Cauliflower/ })).toHaveAttribute(
+      'href',
+      '/product/cauliflower',
+    );
+    expect(within(panel).getByText('Peas')).toBeInTheDocument();
   });
 });

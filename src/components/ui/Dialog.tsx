@@ -9,7 +9,7 @@ interface DialogProps {
   description?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
-  variant?: 'center' | 'drawer';
+  variant?: 'center' | 'drawer' | 'sheet';
   className?: string;
 }
 
@@ -67,10 +67,12 @@ export function Dialog({
         if (e.target === e.currentTarget) onClose();
       }}
       className={clsx(
-        'm-0 max-h-none max-w-none bg-paper p-0 text-ink backdrop:bg-transparent open:flex open:flex-col',
+        'm-0 bg-paper p-0 text-ink backdrop:bg-transparent open:flex open:flex-col',
         variant === 'drawer'
-          ? 'ml-auto h-dvh w-full max-w-[460px] animate-slide-in shadow-soft'
-          : 'm-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg animate-fade-up rounded-2xl shadow-soft',
+          ? 'ml-auto h-dvh max-h-none w-full max-w-[460px] animate-slide-in shadow-soft'
+          : variant === 'sheet'
+            ? 'mt-auto max-h-[88dvh] w-full max-w-none animate-sheet-up rounded-t-3xl pb-[env(safe-area-inset-bottom)] shadow-soft sm:m-auto sm:w-[calc(100%-2rem)] sm:max-w-2xl sm:animate-fade-up sm:rounded-2xl sm:pb-0'
+            : 'm-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg animate-fade-up rounded-2xl shadow-soft',
         className,
       )}
     >

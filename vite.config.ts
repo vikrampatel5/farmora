@@ -20,6 +20,7 @@ function sitemap(): Plugin {
         '/daily-basket',
         '/farms',
         '/harvest',
+        '/seasons',
         '/recipes',
         '/support',
         '/policy/shipping',

@@ -189,6 +189,17 @@ const ORDER_FLOW: OrderStatus[] = ['CONFIRMED', 'PROCESSING', 'PACKED', 'OUT_FOR
 
 /* ---------------- catalogue ---------------- */
 
+/** Hindi names and transliterations ("tamatar", "टमाटर"). Whole-word containment both ways for spoken input. */
+function matchesLocal(p: Product, q: string) {
+  if (p.localName && (p.localName.includes(q) || q.includes(p.localName))) return true;
+  return Boolean(
+    p.searchTerms?.some((t) => {
+      const term = t.toLowerCase();
+      return term.includes(q) || (term.length >= 3 && q.split(/\s+/).includes(term));
+    }),
+  );
+}
+
 on('GET', '/categories', () => categories);
 
 on('GET', '/products', ({ db, query }) => {
@@ -207,7 +218,8 @@ on('GET', '/products', ({ db, query }) => {
       (!q.q ||
         p.name.toLowerCase().includes(q.q) ||
         p.categoryName.toLowerCase().includes(q.q) ||
-        p.description.toLowerCase().includes(q.q)),
+        p.description.toLowerCase().includes(q.q) ||
+        matchesLocal(p, q.q)),
   );
   const byStock = (p: Product) => (p.stockStatus === 'OUT_OF_STOCK' ? 1 : 0);
   if (q.sort === 'price_asc') list = [...list].sort((a, b) => a.fromPrice - b.fromPrice);
@@ -226,13 +238,17 @@ on('GET', '/products/suggestions', ({ db, query }): SearchSuggestion[] => {
   const q = (query.q ?? '').toLowerCase().trim();
   if (!q) return [];
   return products(db.read())
-    .filter((p) => p.name.toLowerCase().includes(q) || p.categoryName.toLowerCase().includes(q))
+    .filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) || p.categoryName.toLowerCase().includes(q) || matchesLocal(p, q),
+    )
     .sort((a, b) => Number(b.name.toLowerCase().startsWith(q)) - Number(a.name.toLowerCase().startsWith(q)))
     .slice(0, 6)
     .map((p) => ({
       productId: p.id,
       slug: p.slug,
       name: p.name,
+      localName: p.localName,
       categoryName: p.categoryName,
       fromPrice: p.fromPrice,
       image: p.image,

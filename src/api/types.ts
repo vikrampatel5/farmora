@@ -45,6 +45,10 @@ export interface Product {
   id: number;
   slug: string;
   name: string;
+  /** Name in the local language (Hindi), when the catalogue has one. */
+  localName?: string;
+  /** Extra words that should find this product in search (transliterations, local names). */
+  searchTerms?: string[];
   categorySlug: string;
   categoryName: string;
   badge: string;
@@ -77,6 +81,7 @@ export interface SearchSuggestion {
   productId: number;
   slug: string;
   name: string;
+  localName?: string;
   categoryName: string;
   fromPrice: number;
   image: string;

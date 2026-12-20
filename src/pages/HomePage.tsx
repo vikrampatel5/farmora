@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { SectionHead } from '@/components/content/SectionHead';
 import { useUi } from '@/app/UiContext';
 import { ProductGrid, ProductGridSkeleton } from '@/components/product/ProductGrid';
 import { ButtonLink } from '@/components/ui/Button';
@@ -12,37 +13,12 @@ import { useBundles, useCategories, useFeatured, useProducts, useRecipes } from 
 import { useRecentlyViewed } from '@/features/catalog/useRecentlyViewed';
 import { usePin, useServiceability } from '@/features/delivery/hooks';
 import { RecipeCard } from '@/components/content/RecipeCard';
+import { FarmStories } from '@/features/experience/FarmStories';
+import { PickedToday } from '@/features/experience/PickedToday';
+import { SeasonCalendar } from '@/features/experience/SeasonCalendar';
+import { useT } from '@/i18n';
+import { istHour } from '@/lib/dates';
 import { money } from '@/lib/format';
-
-function SectionHead({
-  eyebrow,
-  title,
-  intro,
-  link,
-}: {
-  eyebrow: string;
-  title: string;
-  intro?: string;
-  link?: { to: string; label: string };
-}) {
-  return (
-    <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-xl">
-        <span className="eyebrow">{eyebrow}</span>
-        <h2 className="display mt-3 text-[2.2rem] leading-[1.05] md:text-5xl">{title}</h2>
-        {intro && <p className="mt-3 text-muted">{intro}</p>}
-      </div>
-      {link && (
-        <Link
-          to={link.to}
-          className="link-underline inline-flex items-center gap-1.5 self-start md:self-auto"
-        >
-          {link.label} <Icon name="arrow" size={16} />
-        </Link>
-      )}
-    </div>
-  );
-}
 
 function DeliveryCheck() {
   const [pin] = usePin();
@@ -100,10 +76,19 @@ export default function HomePage() {
     .map((id) => all.data?.items.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .slice(0, 4);
+  const { t } = useT();
+  const hour = istHour(new Date());
+  const greeting =
+    hour < 12
+      ? t('home.greeting.morning')
+      : hour < 17
+        ? t('home.greeting.afternoon')
+        : t('home.greeting.evening');
 
   return (
     <>
       <Seo />
+      <FarmStories />
       {/* Hero */}
       <section className="relative overflow-hidden bg-cream">
         <div
@@ -112,20 +97,17 @@ export default function HomePage() {
         />
         <div className="container-page relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:py-20">
           <div className="animate-fade-up">
-            <span className="eyebrow">Farm-grown. Home-bound.</span>
+            <span className="eyebrow">{greeting}</span>
             <h1 className="display mt-5 text-[3.1rem] leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-[4.6rem]">
-              Good food begins with <em className="font-medium text-leaf-700">good roots.</em>
+              {t('home.heroTitleA')} <em className="font-medium text-leaf-700">{t('home.heroTitleB')}</em>
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#56665a]">
-              Seasonal vegetables, fruit and greens, grown on Ambika Farm's own fields and brought to kitchens
-              across Jabalpur in a delivery slot that suits you.
-            </p>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#56665a]">{t('home.heroText')}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <ButtonLink to="/shop" size="lg">
-                Shop the harvest <Icon name="arrow" size={18} />
+                {t('home.shopCta')} <Icon name="arrow" size={18} />
               </ButtonLink>
               <Link to="/farms" className="link-underline">
-                Our farm story
+                {t('home.storyCta')}
               </Link>
             </div>
             <DeliveryCheck />
@@ -175,6 +157,8 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      <PickedToday />
 
       {/* Categories */}
       <section className="container-page py-16 md:py-20">
@@ -371,6 +355,10 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      <div className="container-page pb-16 md:pb-20">
+        <SeasonCalendar />
+      </div>
 
       {/* Recipes */}
       <section className="bg-[#fafbf6] py-16 md:py-20">

@@ -7,6 +7,9 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { Spinner } from '@/components/ui/Spinner';
+import { useDocumentLang } from '@/i18n';
+import { InstallPrompt, OfflineNotice } from '@/features/experience/AppChrome';
+import { QuickView } from '@/features/catalog/QuickView';
 import { SearchDialog } from '@/features/catalog/SearchDialog';
 import { PinDialog } from '@/features/delivery/PinDialog';
 import { WishlistDrawer } from '@/features/wishlist/WishlistDrawer';
@@ -34,6 +37,7 @@ export function PageFallback() {
 }
 
 export function Layout() {
+  useDocumentLang();
   return (
     <>
       <a
@@ -42,6 +46,7 @@ export function Layout() {
       >
         Skip to content
       </a>
+      <OfflineNotice />
       <AnnouncementBar />
       <DemoBanner />
       <Header />
@@ -56,6 +61,8 @@ export function Layout() {
       <WishlistDrawer />
       <PinDialog />
       <SearchDialog />
+      <QuickView />
+      <InstallPrompt />
       <ScrollRestoration />
       <RouteFocus />
     </>

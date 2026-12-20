@@ -3,16 +3,18 @@ import { NavLink } from 'react-router';
 import { useUi } from '@/app/UiContext';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { useCart } from '@/features/cart/hooks';
+import { useT, type MessageKey } from '@/i18n';
 
-const items: { to: string; label: string; icon: IconName; end?: boolean }[] = [
-  { to: '/', label: 'Home', icon: 'home', end: true },
-  { to: '/shop', label: 'Shop', icon: 'grid' },
-  { to: '/daily-basket', label: 'Daily', icon: 'repeat' },
-  { to: '/account', label: 'Account', icon: 'user' },
+const items: { to: string; label: MessageKey; icon: IconName; end?: boolean }[] = [
+  { to: '/', label: 'nav.home', icon: 'home', end: true },
+  { to: '/shop', label: 'nav.shop', icon: 'grid' },
+  { to: '/daily-basket', label: 'nav.dailyShort', icon: 'repeat' },
+  { to: '/account', label: 'nav.account', icon: 'user' },
 ];
 
 export function MobileNav() {
   const { openCart } = useUi();
+  const { t } = useT();
   const { data } = useCart();
   const count = data?.pricing.itemCount ?? 0;
   const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -30,7 +32,7 @@ export function MobileNav() {
           <li key={i.to} className="flex flex-1">
             <NavLink to={i.to} end={i.end} className={linkClass}>
               <Icon name={i.icon} size={22} />
-              {i.label}
+              {t(i.label)}
             </NavLink>
           </li>
         ))}
@@ -38,6 +40,7 @@ export function MobileNav() {
           <button
             type="button"
             onClick={openCart}
+            data-basket-target="mobile"
             className="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-[0.7rem] font-semibold text-[#66746a]"
           >
             <span className="relative">
@@ -48,14 +51,14 @@ export function MobileNav() {
                 </span>
               )}
             </span>
-            Basket
+            {t('nav.basket')}
           </button>
         </li>
         {items.slice(2).map((i) => (
           <li key={i.to} className="flex flex-1">
             <NavLink to={i.to} className={linkClass}>
               <Icon name={i.icon} size={22} />
-              {i.label}
+              {t(i.label)}
             </NavLink>
           </li>
         ))}

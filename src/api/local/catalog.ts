@@ -32,6 +32,8 @@ export function toProduct(p: SeedProduct, stock: Record<string, number>): Produc
     id: p.id,
     slug: p.slug,
     name: p.name,
+    localName: p.localName,
+    searchTerms: p.searchTerms,
     categorySlug: category.slug,
     categoryName: category.name,
     badge: p.badge,

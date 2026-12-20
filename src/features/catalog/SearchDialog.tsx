@@ -5,7 +5,9 @@ import { Dialog } from '@/components/ui/Dialog';
 import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
 import { Spinner } from '@/components/ui/Spinner';
+import { productName, useCategoryLabel, useT } from '@/i18n';
 import { money } from '@/lib/format';
+import { useVoiceSearch } from '@/lib/useVoiceSearch';
 import { useCategories, useSuggestions } from './hooks';
 
 /** Site-wide search with keyboard-navigable suggestions (ARIA combobox pattern). */
@@ -19,6 +21,9 @@ export function SearchDialog() {
   const navigate = useNavigate();
   const listId = useId();
   const open = panel === 'search';
+  const { t, lang } = useT();
+  const catLabel = useCategoryLabel();
+  const voice = useVoiceSearch(lang === 'hi' ? 'hi-IN' : 'en-IN', setQ);
 
   const [prev, setPrev] = useState({ open, deferred });
   if (prev.open !== open || prev.deferred !== deferred) {
@@ -64,19 +69,33 @@ export function SearchDialog() {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-          aria-label="Search produce"
+          aria-label={t('nav.search')}
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={onKey}
-          placeholder="Tomatoes, spinach, fruit…"
-          className="h-13 w-full rounded-2xl border border-line bg-white pr-10 pl-11 text-base focus:border-leaf focus:ring-3 focus:ring-leaf/25 focus:outline-none"
+          placeholder={lang === 'hi' ? 'टमाटर, पालक, फल…' : 'Tomatoes, spinach, tamatar…'}
+          className="h-13 w-full rounded-2xl border border-line bg-white pr-20 pl-11 text-base focus:border-leaf focus:ring-3 focus:ring-leaf/25 focus:outline-none"
         />
-        {isFetching && (
-          <span className="absolute top-1/2 right-3.5 -translate-y-1/2 text-leaf-700">
-            <Spinner />
-          </span>
-        )}
+        <span className="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1.5 text-leaf-700">
+          {isFetching && <Spinner />}
+          {voice.supported && (
+            <button
+              type="button"
+              onClick={voice.listening ? voice.stop : voice.start}
+              aria-pressed={voice.listening}
+              aria-label={t('voice.start')}
+              className={`grid size-10 place-items-center rounded-full transition ${voice.listening ? 'animate-pulse bg-gold text-forest-900' : 'bg-cream text-forest hover:bg-sage'}`}
+            >
+              <Icon name="mic" size={18} />
+            </button>
+          )}
+        </span>
       </div>
+      {voice.listening && (
+        <p role="status" className="mt-2 text-sm font-semibold text-leaf-700">
+          {t('voice.listening')}
+        </p>
+      )}
       <ul id={listId} role="listbox" aria-label="Suggestions" className="mt-3">
         {data.map((s, i) => (
           <li
@@ -96,7 +115,14 @@ export function SearchDialog() {
               className="size-11 rounded-lg object-cover"
             />
             <span className="flex-1">
-              <span className="block font-semibold text-forest">{s.name}</span>
+              <span className="block font-semibold text-forest">
+                {productName(s, lang)}
+                {s.localName && (
+                  <span className="ml-1.5 text-sm font-normal text-leaf-700">
+                    {lang === 'hi' ? s.name : s.localName}
+                  </span>
+                )}
+              </span>
               <span className="text-sm text-muted">{s.categoryName}</span>
             </span>
             <span className="text-sm font-semibold text-forest">from {money(s.fromPrice)}</span>
@@ -117,7 +143,7 @@ export function SearchDialog() {
                 onClick={() => go(`/shop/${c.slug}`)}
                 className="rounded-full border border-line px-3.5 py-2 text-sm font-semibold text-forest hover:border-leaf hover:bg-sage"
               >
-                {c.name}
+                {catLabel(c.slug, c.name)}
               </button>
             ))}
           </div>
