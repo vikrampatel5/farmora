@@ -101,11 +101,35 @@ self.addEventListener('activate', () =>
 - **Send basket on WhatsApp**: set `VITE_WHATSAPP_NUMBER` (digits with country code) in Vercel to send lists straight to the farm's WhatsApp; without it the shopper picks the chat.
 - **Installable app**: manifest icons, shortcuts and an install prompt.
 
+## Visitor analytics
+
+A private dashboard at `/admin/traffic` shows different people per day, week and month, visits, pages, time on page, location, devices, traffic sources and campaigns, the visit-to-order funnel, products, searches, PIN code demand, busy hours, return rates, speed and errors. It also shows who is on the site now. Click a channel, city or device to filter everything by it.
+
+```
+src/lib/analytics.ts ─▶ POST /api/visits ─▶ Postgres ─▶ GET /api/analytics/report ─▶ /admin/traffic
+   (browser)               (api/, server/analytics: Vercel Functions)                (src/features/analytics)
+```
+
+**Setup (once, in Vercel):**
+
+1. Project → Storage → create a **Neon** Postgres database in **Singapore** (next to the functions, `regions` in `vercel.json`) and connect it. This adds `DATABASE_URL`; the table is created on the first visit.
+2. Project → Settings → Environment Variables → add `ANALYTICS_PASSWORD` (12+ characters).
+3. Redeploy.
+
+Until then nothing is stored and the dashboard shows these steps. Preview deployments count into a separate table.
+
+**Locally**, `npm run dev` and `npm run preview` run the same functions on an in-memory database; the password is `farmora-local-dev`.
+
+**Tagging links:** add `?utm_source=whatsapp&utm_campaign=diwali` to links you share. For printed QR codes use `?utm_source=leaflet&utm_medium=qr`.
+
+**What is counted.** A visitor is a random code kept in the browser's local storage; a visit ends after 30 minutes without activity. No IP address, name, email, phone number or address is stored. Browsers sending Do Not Track or Global Privacy Control get no code and are counted once a day. Anyone can opt out on `/policy/privacy`. Records are deleted after 400 days. To count something new, add its name to `EventKind` in `src/lib/analytics.ts` and to `LABELS` in `server/analytics/collect.ts`.
+
 ## Not live yet — read before launch
 
 This is still a **preview store** until the FARMORA backend is connected:
 
 - Accounts, baskets, orders, Daily Baskets, rewards, reviews and support requests are stored in the shopper's browser only. Passwords are never stored.
+- Orders in the traffic dashboard are these preview orders, not sales.
 - No payment is taken. Cash on delivery is shown; online payments are disabled.
 - Prices, stock, coupons, delivery zones, slots and fees are sample values (`src/data/seed.ts`).
 - Farm profiles and batch records are illustrative and are labelled "not verified". Never present them as verified provenance.

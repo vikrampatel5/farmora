@@ -1,9 +1,9 @@
-import { lazy } from 'react';
+import { lazy, Suspense } from 'react';
 import { Navigate, useParams, type RouteObject } from 'react-router';
 import HomePage from '@/pages/HomePage';
 import ShopPage from '@/pages/ShopPage';
 import NotFoundPage from '@/pages/NotFoundPage';
-import { Layout } from './Layout';
+import { Layout, PageFallback } from './Layout';
 import { RequireAuth } from './RequireAuth';
 import { RouteError } from './RouteError';
 
@@ -35,11 +35,24 @@ const ListsPage = lazy(() => import('@/pages/account/ListsPage'));
 const SupportTicketsPage = lazy(() => import('@/pages/account/SupportTicketsPage'));
 const ProfilePage = lazy(() => import('@/pages/account/ProfilePage'));
 
+const TrafficPage = lazy(() => import('@/features/analytics/TrafficPage'));
+
 function RedirectParam({ to }: { to: (p: Record<string, string | undefined>) => string }) {
   return <Navigate to={to(useParams())} replace />;
 }
 
 export const routes: RouteObject[] = [
+  // The owner's private dashboard: outside the shop layout, and never counted as a visit.
+  { path: 'admin', element: <Navigate to="/admin/traffic" replace />, errorElement: <RouteError /> },
+  {
+    path: 'admin/traffic',
+    element: (
+      <Suspense fallback={<PageFallback />}>
+        <TrafficPage />
+      </Suspense>
+    ),
+    errorElement: <RouteError />,
+  },
   {
     element: <Layout />,
     errorElement: <RouteError />,

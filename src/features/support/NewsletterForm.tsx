@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { engagementApi } from '@/api/endpoints';
 import { errorMessage } from '@/api/errors';
 import { Spinner } from '@/components/ui/Spinner';
+import { track } from '@/lib/analytics';
 
 export function NewsletterForm({ inverse }: { inverse?: boolean }) {
   const [email, setEmail] = useState('');
@@ -17,6 +18,7 @@ export function NewsletterForm({ inverse }: { inverse?: boolean }) {
     try {
       const r = await engagementApi.subscribeNewsletter(email, consent);
       setState({ status: 'done', message: r.message });
+      track('newsletter');
       setEmail('');
       setConsent(false);
     } catch (err) {

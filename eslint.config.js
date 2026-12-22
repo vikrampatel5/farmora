@@ -8,7 +8,7 @@ export default tseslint.config(
   { ignores: ['dist', 'dist-legacy', 'coverage', 'playwright-report', 'test-results', 'legacy'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
-    files: ['*.ts', 'e2e/**/*.ts'],
+    files: ['*.ts', 'e2e/**/*.ts', 'api/**/*.ts', 'server/**/*.ts'],
     languageOptions: { ecmaVersion: 2022, globals: globals.node },
   },
   {

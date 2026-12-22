@@ -1,7 +1,10 @@
+import { useEffect } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
 import { Seo } from '@/components/ui/Seo';
+import { track } from '@/lib/analytics';
 
 export default function NotFoundPage() {
+  useEffect(() => track('not_found'), []);
   return (
     <div className="container-page grid min-h-[55vh] place-items-center py-16 text-center">
       <Seo title="Page not found" noindex />

@@ -11,9 +11,12 @@ if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.sho
     this.removeAttribute('open');
   };
 }
-window.scrollTo = (() => {}) as typeof window.scrollTo;
+// Server tests run without a browser environment.
+const inBrowser = typeof window !== 'undefined';
+if (inBrowser) window.scrollTo = (() => {}) as typeof window.scrollTo;
 
 afterEach(() => {
+  if (!inBrowser) return;
   cleanup();
   window.localStorage.clear();
   window.sessionStorage.clear();

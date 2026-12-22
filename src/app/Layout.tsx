@@ -8,6 +8,7 @@ import { Header } from '@/components/layout/Header';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { Spinner } from '@/components/ui/Spinner';
 import { useDocumentLang } from '@/i18n';
+import { PageViews } from '@/features/analytics/PageViews';
 import { InstallPrompt, OfflineNotice } from '@/features/experience/AppChrome';
 import { QuickView } from '@/features/catalog/QuickView';
 import { SearchDialog } from '@/features/catalog/SearchDialog';
@@ -65,6 +66,7 @@ export function Layout() {
       <InstallPrompt />
       <ScrollRestoration />
       <RouteFocus />
+      <PageViews />
     </>
   );
 }

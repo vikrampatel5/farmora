@@ -4,9 +4,10 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "regions": ["sin1"],
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|favicon|icon-|apple-touch-icon|robots.txt|sitemap.xml|site.webmanifest|sw.js|og-image).*)",
+      "source": "/((?!api/|assets/|images/|favicon|icon-|apple-touch-icon|robots.txt|sitemap.xml|site.webmanifest|sw.js|og-image).*)",
       "destination": "/index.html"
     }
   ],

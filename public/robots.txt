@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /account
 Disallow: /checkout
+Disallow: /admin
+Disallow: /api
 Sitemap: https://farmora-neon.vercel.app/sitemap.xml

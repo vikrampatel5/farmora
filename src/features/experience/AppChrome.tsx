@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { useT } from '@/i18n';
+import { track } from '@/lib/analytics';
 import { useLocalPreference } from '@/lib/useLocalPreference';
 
 interface InstallPromptEvent extends Event {
@@ -19,7 +20,10 @@ export function InstallPrompt() {
       e.preventDefault();
       setDeferred(e as InstallPromptEvent);
     };
-    const onInstalled = () => setDeferred(null);
+    const onInstalled = () => {
+      track('install');
+      setDeferred(null);
+    };
     window.addEventListener('beforeinstallprompt', onPrompt);
     window.addEventListener('appinstalled', onInstalled);
     return () => {

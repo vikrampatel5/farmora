@@ -15,6 +15,7 @@ import { useProducts } from '@/features/catalog/hooks';
 import { usePin, useServiceability } from '@/features/delivery/hooks';
 import { useT } from '@/i18n';
 import { plural } from '@/lib/format';
+import { track } from '@/lib/analytics';
 import { basketMessage, whatsappUrl } from '@/lib/whatsapp';
 import { CartLineItem } from './CartLineItem';
 import { FreeDeliveryProgress, PriceBreakdown } from './CartSummary';
@@ -81,6 +82,7 @@ export function CartDrawer() {
               target="_blank"
               rel="noopener noreferrer"
               title={t('cart.whatsappHint')}
+              onClick={() => track('whatsapp', { value: cart.pricing.total })}
               className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#25d366]/50 bg-[#f1fbf4] text-sm font-semibold text-[#0f5a2c] transition hover:border-[#25d366]"
             >
               <Icon name="whatsapp" size={18} /> {t('cart.whatsapp')}
