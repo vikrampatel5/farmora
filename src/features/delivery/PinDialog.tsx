@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Dialog } from '@/components/ui/Dialog';
 import { TextField } from '@/components/ui/Field';
 import { Notice } from '@/components/ui/Notice';
+import { track } from '@/lib/analytics';
 import { money } from '@/lib/format';
 import { PIN_RE, usePin } from './hooks';
 
@@ -39,6 +40,7 @@ export function PinDialog() {
       const r = await deliveryApi.serviceability(value);
       setResult(r);
       setPin(value);
+      track('pin_check', { label: value, value: r.serviceable ? 1 : 0 });
     } catch (err) {
       setError(errorMessage(err));
     } finally {

@@ -11,6 +11,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Seo } from '@/components/ui/Seo';
 import { useCategories, useProducts } from '@/features/catalog/hooks';
 import { useCategoryLabel, useT } from '@/i18n';
+import { trackSearch } from '@/lib/analytics';
 
 const SORTS: ProductSort[] = ['featured', 'price_asc', 'price_desc', 'name'];
 
@@ -63,6 +64,12 @@ export default function ShopPage() {
 
   const filtersActive = Boolean(q || inStock || category !== 'all');
   const total = products.data?.totalItems ?? 0;
+  const settled = products.isSuccess && !products.isPlaceholderData;
+  useEffect(() => {
+    if (!q || !settled) return;
+    const id = setTimeout(() => trackSearch(q, total), 1_200);
+    return () => clearTimeout(id);
+  }, [q, settled, total]);
   const chip = (active: boolean) =>
     clsx(
       'block snap-start rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition',

@@ -4,10 +4,13 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import { legacyHashToPath } from '@/app/legacyRedirect';
 import { Providers } from '@/app/Providers';
 import { routes } from '@/app/routes';
+import { startAnalytics } from '@/lib/analytics';
 import '@/styles/index.css';
 
 const legacy = legacyHashToPath(window.location.hash);
 if (legacy) window.history.replaceState(null, '', legacy);
+
+startAnalytics();
 
 const router = createBrowserRouter(routes);
 

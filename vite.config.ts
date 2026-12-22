@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
+import { localAnalytics } from './server/analytics/dev.ts';
 import { categories, farms, recipes, seedProducts } from './src/data/seed.ts';
 
 const SITE = (process.env.VITE_SITE_URL ?? 'https://farmora-neon.vercel.app').replace(/\/$/, '');
@@ -43,7 +44,7 @@ function sitemap(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), sitemap()],
+  plugins: [react(), tailwindcss(), sitemap(), localAnalytics()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -55,7 +56,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts'],
     css: false,
     restoreMocks: true,
   },

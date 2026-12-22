@@ -3,6 +3,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Notice } from '@/components/ui/Notice';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Seo } from '@/components/ui/Seo';
+import { AnalyticsChoice } from '@/features/analytics/AnalyticsChoice';
 import { pricingRules } from '@/data/seed';
 import { money } from '@/lib/format';
 import NotFoundPage from './NotFoundPage';
@@ -48,7 +49,15 @@ const POLICIES: Record<string, { title: string; sections: [string, string][] }> 
     sections: [
       [
         'In this preview',
-        'Your basket, saved picks, account details and sample orders are stored only in this browser. Nothing is sent to a server. Do not enter real passwords or payment details.',
+        'Your basket, saved picks, account details and sample orders are stored only in this browser. Do not enter real passwords or payment details.',
+      ],
+      [
+        'Visitor counts',
+        'To see how the site is used, we count visits ourselves. We record the pages you open and for how long, searches, PIN code checks, basket and order steps, the site that linked you here, your approximate location (country, state and city, as reported by our hosting provider), and your device, browser, screen size and language. We use no advertising trackers and do not store your IP address, name, email, phone number or address with these counts.',
+      ],
+      [
+        'Your visitor code',
+        'Your browser keeps a random code so we count you once rather than every time you return. It is used only on this site and is not linked to your account. If your browser sends Do Not Track or Global Privacy Control, no code is kept. Counts are deleted after 400 days, and you can opt out below.',
       ],
       [
         'When FARMORA launches',
@@ -82,6 +91,7 @@ export default function PolicyPage() {
           <section key={h}>
             <h2 className="display text-2xl">{h}</h2>
             <p className="mt-2 text-lg leading-relaxed text-[#4e5f52]">{t}</p>
+            {h === 'Your visitor code' && <AnalyticsChoice />}
           </section>
         ))}
       </div>

@@ -1,4 +1,4 @@
-import { useDeferredValue, useId, useState, type KeyboardEvent } from 'react';
+import { useDeferredValue, useEffect, useId, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useUi } from '@/app/UiContext';
 import { Dialog } from '@/components/ui/Dialog';
@@ -6,6 +6,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
 import { Spinner } from '@/components/ui/Spinner';
 import { productName, useCategoryLabel, useT } from '@/i18n';
+import { trackSearch } from '@/lib/analytics';
 import { money } from '@/lib/format';
 import { useVoiceSearch } from '@/lib/useVoiceSearch';
 import { useCategories, useSuggestions } from './hooks';
@@ -32,13 +33,25 @@ export function SearchDialog() {
     setActive(-1);
   }
 
+  // A search that finds nothing is worth knowing about even if the person never presses Enter.
+  const nothing = open && !isFetching && data.length === 0 ? deferred.trim() : '';
+  useEffect(() => {
+    if (!nothing) return;
+    const id = setTimeout(() => trackSearch(nothing, 0), 1_200);
+    return () => clearTimeout(id);
+  }, [nothing]);
+
+  const goProduct = (slug: string) => {
+    trackSearch(q, data.length);
+    go(`/product/${slug}`);
+  };
   const go = (path: string) => {
     close();
     navigate(path);
   };
   const submit = () => {
     const pick = data[active];
-    if (pick) go(`/product/${pick.slug}`);
+    if (pick) goProduct(pick.slug);
     else if (q.trim()) go(`/shop?q=${encodeURIComponent(q.trim())}`);
   };
   const onKey = (e: KeyboardEvent) => {
@@ -104,7 +117,7 @@ export function SearchDialog() {
             role="option"
             aria-selected={i === active}
             onMouseEnter={() => setActive(i)}
-            onClick={() => go(`/product/${s.slug}`)}
+            onClick={() => goProduct(s.slug)}
             className={`flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 ${i === active ? 'bg-sage' : ''}`}
           >
             <Img

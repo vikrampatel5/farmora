@@ -1,9 +1,15 @@
+import { useEffect } from 'react';
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
+import { track } from '@/lib/analytics';
 
 /** Last-resort error screen. Never shows stack traces to shoppers. */
 export function RouteError() {
   const error = useRouteError();
   if (import.meta.env.DEV) console.error(error);
+  const message = error instanceof Error ? error.message : null;
+  useEffect(() => {
+    if (message) track('error', { label: message });
+  }, [message]);
   const chunkFailed =
     error instanceof Error && /dynamically imported module|Loading chunk/i.test(error.message);
   return (

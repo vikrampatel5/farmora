@@ -22,6 +22,7 @@ import { useCart } from '@/features/cart/hooks';
 import { AddressForm } from '@/features/checkout/AddressForm';
 import { SlotPicker } from '@/features/checkout/SlotPicker';
 import { usePin, useServiceability, useSlots } from '@/features/delivery/hooks';
+import { track } from '@/lib/analytics';
 import { formatDay } from '@/lib/dates';
 import { uid } from '@/lib/id';
 import { money } from '@/lib/format';
@@ -140,6 +141,14 @@ export default function CheckoutPage() {
     window.scrollTo({ top: 0 });
   }, [step]);
 
+  const total = cart?.lines.length ? cart.pricing.total : null;
+  const counted = useRef(false);
+  useEffect(() => {
+    if (total === null || counted.current) return;
+    counted.current = true;
+    track('begin_checkout', { value: total });
+  }, [total]);
+
   const place = useMutation({
     mutationFn: () =>
       ordersApi.place(
@@ -147,6 +156,8 @@ export default function CheckoutPage() {
         idempotencyKey.current,
       ),
     onSuccess: (order) => {
+      track('order', { value: order.pricing.total });
+      for (const i of order.items) track('order_item', { label: i.productSlug, value: i.quantity });
       idempotencyKey.current = uid('chk_');
       qc.invalidateQueries({ queryKey: qk.cart });
       qc.invalidateQueries({ queryKey: qk.productsAll });

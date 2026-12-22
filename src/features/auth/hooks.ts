@@ -3,6 +3,7 @@ import { authApi } from '@/api/endpoints';
 import { qk } from '@/api/queryKeys';
 import { tokenStore } from '@/api/tokenStore';
 import type { Session } from '@/api/types';
+import { track } from '@/lib/analytics';
 
 export const useSession = () =>
   useQuery({ queryKey: qk.session, queryFn: authApi.session, staleTime: 5 * 60_000 });
@@ -23,7 +24,10 @@ export function useLogin() {
   const onSession = useOnSession();
   return useMutation({
     mutationFn: (v: { email: string; password: string }) => authApi.login(v.email, v.password),
-    onSuccess: onSession,
+    onSuccess: (s) => {
+      track('login');
+      onSession(s);
+    },
   });
 }
 
@@ -32,7 +36,10 @@ export function useRegister() {
   return useMutation({
     mutationFn: (v: { name: string; email: string; password: string }) =>
       authApi.register(v.name, v.email, v.password),
-    onSuccess: onSession,
+    onSuccess: (s) => {
+      track('sign_up');
+      onSession(s);
+    },
   });
 }
 

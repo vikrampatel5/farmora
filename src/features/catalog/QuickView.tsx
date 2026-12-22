@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import type { Product } from '@/api/types';
 import { useUi } from '@/app/UiContext';
@@ -11,6 +11,7 @@ import { Price } from '@/components/ui/Price';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { useCartActions } from '@/features/cart/hooks';
 import { productName, useT } from '@/i18n';
+import { track } from '@/lib/analytics';
 import { flyToBasket } from '@/lib/flyToBasket';
 import { money } from '@/lib/format';
 
@@ -42,6 +43,7 @@ function QuickViewBody({ product, onDone }: { product: Product; onDone: () => vo
   );
   const [qty, setQty] = useState(1);
   const image = useRef<HTMLDivElement>(null);
+  useEffect(() => track('quick_view', { label: product.slug }), [product.slug]);
   const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0]!;
   const out = variant.stock <= 0;
 
